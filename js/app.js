@@ -444,7 +444,7 @@
   async function reloadIfRecipesChanged() {
     if (!navigator.onLine) return;
     try {
-      const res = await fetch("data/recipes.js", { cache: "reload" });
+      const res = await fetch(`data/recipes.js?_=${Date.now()}`, { cache: "reload" });
       if (!res.ok) return;
       const sandbox = {};
       new Function("window", await res.text())(sandbox);

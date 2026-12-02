@@ -1,6 +1,6 @@
 // Offline support: serve from cache, refresh in the background.
 // Bump VERSION when changing app files so old caches are cleared.
-const VERSION = "v56";
+const VERSION = "v57";
 const CACHE = `recipes-${VERSION}`;
 const SHELL = [
   "./",
@@ -28,13 +28,21 @@ self.addEventListener("activate", (e) => {
 
 // Network first (bypassing the HTTP cache) so updates show up right away;
 // fall back to the cached copy when offline.
+// GitHub Pages' CDN can serve a stale copy for ~10 minutes after a deploy.
+// A unique query string makes it fetch the current file from the origin.
+function freshRequest(url) {
+  const u = new URL(url);
+  u.searchParams.set("_", Date.now());
+  return new Request(u, { cache: "reload", credentials: "same-origin" });
+}
+
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   const sameOrigin = new URL(e.request.url).origin === self.location.origin;
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {
-      const res = await fetch(sameOrigin ? new Request(e.request.url, { cache: "reload", credentials: "same-origin" }) : e.request);
+      const res = await fetch(sameOrigin ? freshRequest(e.request.url) : e.request);
       if (res && (res.ok || res.type === "opaque")) cache.put(e.request, res.clone());
       return res;
     } catch (err) {
