@@ -1,6 +1,6 @@
 // Offline support: serve from cache, refresh in the background.
 // Bump VERSION when changing app files so old caches are cleared.
-const VERSION = "v55";
+const VERSION = "v56";
 const CACHE = `recipes-${VERSION}`;
 const SHELL = [
   "./",

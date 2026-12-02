@@ -817,7 +817,7 @@ window.RECIPES = [
     category: "קינוחים",
     subcategory: "עוגיות",
     tags: ["נוטלה", "קינדר", "שוקולד", "בצק פריך"],
-    image: null,
+    image: "images/nutella-rolls.jpg",
     emoji: "🍫",
     prepTime: 70,
     cookTime: 20,
