@@ -1840,7 +1840,7 @@ window.RECIPES = [
     description: "בצק אחד לשתי חלות גדולות, קלועות מארבע רצועות, עם שומשום מלמעלה.",
     category: "פיצה ובצקים",
     tags: ["שמרים", "שבת", "חלה", "שומשום", "לחמניות"],
-    image: "images/sweet-challah.jpg",
+    image: "images/sweet-challah-2.jpg",
     emoji: "🍞",
     prepTime: 150,
     cookTime: 25,
